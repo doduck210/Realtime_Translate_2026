@@ -1,0 +1,4 @@
+# 미디어 및 바이너리 파일 (대용량 및 실행 파일)
+*.mp4
+TestInput/mediamtx
+.vscode/
