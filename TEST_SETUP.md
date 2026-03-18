@@ -24,9 +24,7 @@ cd TestInput
 ### 송출 명령어 (프로젝트 루트에서 실행 시)
 새 터미널을 열고 아래 명령어를 입력하세요.
 ```bash
-ffmpeg -re -stream_loop -1 -i TestInput/TrumpSpeech.mp4 \
-  -c:v libx264 -preset ultrafast -tune zerolatency \
-  -c:a aac -f flv rtmp://localhost/live/trump
+ffmpeg -re -stream_loop -1 -i TestInput/TrumpSpeech.mp4 -c:v libx264 -preset ultrafast -tune zerolatency -c:a aac -f flv rtmp://localhost/live/trump
 ```
 
 ### 옵션 상세 설명
