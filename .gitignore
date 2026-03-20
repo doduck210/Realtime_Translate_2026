@@ -2,3 +2,4 @@
 *.mp4
 TestInput/mediamtx
 .vscode/
+__pycache__/

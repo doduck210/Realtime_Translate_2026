@@ -72,18 +72,21 @@ class RTMPStreamInference:
                     
                     if tokens is not None:
                         token_id = tokens[0, 0, 0].item()
-                        # 0: padding/boundary?, 3: unknown/special?
-                        if token_id not in [0, 3]:
-                            text = self.text_tokenizer.id_to_piece(token_id)
-                            text = text.replace("▁", " ")
-                            sys.stdout.write(text)
-                            sys.stdout.flush()
+                        self.handle_token(token_id)
 
         except KeyboardInterrupt:
             print("\n종료합니다.")
         finally:
             if self.process:
                 self.process.terminate()
+
+    def handle_token(self, token_id):
+        # 0: padding/boundary?, 3: unknown/special?
+        if token_id not in [0, 3]:
+            text = self.text_tokenizer.id_to_piece(token_id)
+            text = text.replace("▁", " ")
+            sys.stdout.write(text)
+            sys.stdout.flush()
 
 if __name__ == "__main__":
     RTMP_URL = "rtmp://localhost/live/trump"
